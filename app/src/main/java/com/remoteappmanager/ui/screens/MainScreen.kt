@@ -274,12 +274,9 @@ private fun ConnectionPane(
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = "1. Enable Developer Options & USB Debugging.
-" +
-                        "2. Enable ADB over TCP/IP (from a computer run: adb tcpip 5555).
-" +
-                        "3. Put both phones on the same Wi-Fi network.
-" +
+                    text = "1. Enable Developer Options & USB Debugging.\n" +
+                        "2. Enable ADB over TCP/IP (from a computer run: adb tcpip 5555).\n" +
+                        "3. Put both phones on the same Wi-Fi network.\n" +
                         "4. Tap Connect, then tap Allow on the target phone's RSA key prompt.",
                     style = MaterialTheme.typography.bodySmall
                 )
@@ -508,10 +505,8 @@ private fun ConfirmUninstallDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     if (targets.size == 1) targets.first().packageName
-                    else targets.take(5).joinToString("
-") { it.packageName } +
-                        if (targets.size > 5) "
-...and ${targets.size - 5} more" else ""
+                    else targets.take(5).joinToString("\n") { it.packageName } +
+                        if (targets.size > 5) "\n...and ${targets.size - 5} more" else ""
                 )
                 if (hasSystemApp) {
                     Text(
